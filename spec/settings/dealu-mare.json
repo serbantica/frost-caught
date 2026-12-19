@@ -1,0 +1,221 @@
+{
+ "setting": "dealu-mare",
+ "version": "1.0.0",
+ "description": "Configuration 2: a virtual vineyard at Dealu Mare (Buzau county), built on public station data. Same code as the orchard; only this file differs.",
+ "site": {
+  "name": "Virtual vineyard, Dealu Mare",
+  "lat": 45.1,
+  "lon": 26.58,
+  "timezone_offset_h": 3
+ },
+ "station": {
+  "name": "Buzau",
+  "wmo": "15350",
+  "isd_id": "15350099999",
+  "ghcn_id": "ROE00100900",
+  "lat": 45.15,
+  "lon": 26.82,
+  "alt_m": 97
+ },
+ "seasons": {
+  "years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "start_mmdd": "03-01",
+  "end_mmdd": "05-15",
+  "forecast_from_year": 2022,
+  "note": "Station hourly data from 2010; the forecast archive covers 2022 onward, so earlier springs run without a forecast (not counted as a fault). 2026 hourly data is not yet on the NOAA mirror."
+ },
+ "night": {
+  "start_hour_local": 18,
+  "end_hour_local": 8,
+  "step_min": 10
+ },
+ "equipment": {
+  "type": "wind_machine",
+  "agent_may_stop": true,
+  "stop_window_min": 20,
+  "note": "Wind machines and heaters may be stopped by the agent; sprinklers never (FAO 2005: stopping mid-frost does more harm than not starting)."
+ },
+ "sensors": [
+  {
+   "id": "S1",
+   "position": "upper slope",
+   "lat": 45.1032,
+   "lon": 26.5781,
+   "alt_m": 262,
+   "slope_deg": 9,
+   "aspect": "S",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 1.2,
+   "offset_windy_c": 0.3
+  },
+  {
+   "id": "S2",
+   "position": "mid slope",
+   "lat": 45.1018,
+   "lon": 26.5795,
+   "alt_m": 214,
+   "slope_deg": 7,
+   "aspect": "S",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.5,
+   "offset_windy_c": 0.1
+  },
+  {
+   "id": "S3",
+   "position": "mid row",
+   "lat": 45.1004,
+   "lon": 26.5808,
+   "alt_m": 183,
+   "slope_deg": 5,
+   "aspect": "SE",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.0,
+   "offset_windy_c": 0.0
+  },
+  {
+   "id": "S4",
+   "position": "lower row",
+   "lat": 45.0991,
+   "lon": 26.5822,
+   "alt_m": 152,
+   "slope_deg": 3,
+   "aspect": "SE",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": -0.8,
+   "offset_windy_c": -0.1
+  },
+  {
+   "id": "S5",
+   "position": "frost pocket",
+   "lat": 45.0983,
+   "lon": 26.584,
+   "alt_m": 131,
+   "slope_deg": 1,
+   "aspect": "flat",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": -2.5,
+   "offset_windy_c": -0.5
+  },
+  {
+   "id": "S6",
+   "position": "weather mast",
+   "lat": 45.101,
+   "lon": 26.577,
+   "alt_m": 176,
+   "slope_deg": 4,
+   "aspect": "S",
+   "height_m": 2.0,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.0,
+   "offset_windy_c": 0.0
+  }
+ ],
+ "calm_wind_ms": 2.0,
+ "phenology": {
+  "method": "Growing degree days, base 10 C, from 1 March, on station daily means. Stage thresholds are this project's approximation (budburst near mid-April in an average year); a real client supplies observed stages.",
+  "base_c": 10.0,
+  "stages": [
+   {
+    "stage": "dormant",
+    "gdd": 0,
+    "kill10_c": -15.0
+   },
+   {
+    "stage": "first swell",
+    "gdd": 10,
+    "kill10_c": -10.6
+   },
+   {
+    "stage": "full swell",
+    "gdd": 30,
+    "kill10_c": -6.1
+   },
+   {
+    "stage": "budburst",
+    "gdd": 60,
+    "kill10_c": -3.9
+   },
+   {
+    "stage": "first leaf",
+    "gdd": 90,
+    "kill10_c": -2.8
+   },
+   {
+    "stage": "second leaf",
+    "gdd": 120,
+    "kill10_c": -2.2
+   },
+   {
+    "stage": "third leaf",
+    "gdd": 150,
+    "kill10_c": -2.2
+   },
+   {
+    "stage": "fourth leaf",
+    "gdd": 180,
+    "kill10_c": -2.2
+   }
+  ],
+  "source": "MSU Extension, 'How Cold Can Grapes Go?' (table from WSU, Concord, and Rutgers, wine grapes); 10% kill values, converted from F. Not variety-specific."
+ },
+ "rules": {
+  "baseline_fixed_start_c": 1.0,
+  "decider_margin_c": 1.0,
+  "early_start_forecast_margin_c": 0.5,
+  "early_start_sensor_margin_c": 2.5,
+  "stop_requires_margin_c": 2.0,
+  "stuck_readings": 6,
+  "note": "baseline_fixed_start_c is today's fixed threshold (assumption: +1 C, armed from the first bud stage). The safety net is classic automation, no LLM, that no agent can block: it starts protection at the stage's 10% kill temperature + safety_net_margin_c, read from the published table. The decider starts earlier, at + decider_margin_c.",
+  "armed_from_stage": "first swell",
+  "safety_net_margin_c": 0.5
+ },
+ "thresholds": {
+  "C1_min_share": 1.0,
+  "C2_max_far": 0.1,
+  "C3_min_caught": 50,
+  "C4_min_caught": 9,
+  "C4_max_nights": 7,
+  "C5_min_caught": 50,
+  "C6_max_false_share": 0.1
+ },
+ "scenarios": {
+  "seed": 20261219,
+  "C3_count": 50,
+  "C4_count": 10,
+  "C5_count": 50
+ }
+}

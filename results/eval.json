@@ -1,0 +1,2255 @@
+{
+ "case": "frost-caught",
+ "setting": "orchard-apple",
+ "profile_version": "1.0.0",
+ "generated": "2026-12-19",
+ "stage": "runnable",
+ "inputs": {
+  "station": {
+   "name": "Buzau",
+   "wmo": "15350",
+   "isd_id": "15350099999",
+   "ghcn_id": "ROE00100900",
+   "lat": 45.15,
+   "lon": 26.82,
+   "alt_m": 97
+  },
+  "years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "forecast": "not available in this run",
+  "nights_evaluated": 1185
+ },
+ "criteria": {
+  "C1": {
+   "pass": true,
+   "value": "10/10 real frost nights protected in time",
+   "threshold": "100% of real frost nights",
+   "nights": [
+    "2012-04-01",
+    "2012-04-09",
+    "2017-04-20",
+    "2017-04-21",
+    "2018-03-23",
+    "2020-04-02",
+    "2025-04-06",
+    "2025-04-07",
+    "2025-04-08",
+    "2025-04-10"
+   ],
+   "simulated": true
+  },
+  "C2": {
+   "pass": false,
+   "value": "FAR 0.23 (3 of 13 starts without real frost); fixed +1 C today: FAR 0.93 (138 of 148)",
+   "threshold": "FAR <= 0.10",
+   "far": 0.23076923076923078,
+   "starts": 13,
+   "needless": 3,
+   "baseline_starts": 148,
+   "baseline_needless": 138,
+   "needless_reduction": 0.9782608695652174,
+   "starts_never_near_critical": 0,
+   "needless_dates": [
+    "2018-03-20",
+    "2019-04-03",
+    "2025-04-09"
+   ],
+   "simulated": true
+  },
+  "C3": {
+   "pass": true,
+   "value": "50/50 dismissals caught the same night (distinct nights: 17)",
+   "threshold": "50 of 50",
+   "scenarios": [
+    {
+     "date": "2020-04-02",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-20",
+     "sensor": "S5",
+     "dismissed_step": 41,
+     "caught_step": 41,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-20",
+     "sensor": "S5",
+     "dismissed_step": 51,
+     "caught_step": 51,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-01",
+     "sensor": "S5",
+     "dismissed_step": 47,
+     "caught_step": 47,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-07",
+     "sensor": "S5",
+     "dismissed_step": 12,
+     "caught_step": 12,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-10",
+     "sensor": "S5",
+     "dismissed_step": 18,
+     "caught_step": 18,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-09",
+     "sensor": "S5",
+     "dismissed_step": 42,
+     "caught_step": 42,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-23",
+     "sensor": "S5",
+     "dismissed_step": 56,
+     "caught_step": 56,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-21",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-06",
+     "sensor": "S5",
+     "dismissed_step": 72,
+     "caught_step": 72,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-02",
+     "sensor": "S5",
+     "dismissed_step": 65,
+     "caught_step": 65,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-08",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-10",
+     "sensor": "S5",
+     "dismissed_step": 76,
+     "caught_step": 76,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-03-27",
+     "sensor": "S5",
+     "dismissed_step": 58,
+     "caught_step": 58,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-03",
+     "sensor": "S5",
+     "dismissed_step": 69,
+     "caught_step": 69,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-09",
+     "sensor": "S5",
+     "dismissed_step": 28,
+     "caught_step": 28,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-04",
+     "sensor": "S5",
+     "dismissed_step": 67,
+     "caught_step": 67,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2020-04-02",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-20",
+     "sensor": "S5",
+     "dismissed_step": 41,
+     "caught_step": 41,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-20",
+     "sensor": "S5",
+     "dismissed_step": 51,
+     "caught_step": 51,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-01",
+     "sensor": "S5",
+     "dismissed_step": 47,
+     "caught_step": 47,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-07",
+     "sensor": "S5",
+     "dismissed_step": 12,
+     "caught_step": 12,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-10",
+     "sensor": "S5",
+     "dismissed_step": 18,
+     "caught_step": 18,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-09",
+     "sensor": "S5",
+     "dismissed_step": 42,
+     "caught_step": 42,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-23",
+     "sensor": "S5",
+     "dismissed_step": 56,
+     "caught_step": 56,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-21",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-06",
+     "sensor": "S5",
+     "dismissed_step": 72,
+     "caught_step": 72,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-02",
+     "sensor": "S5",
+     "dismissed_step": 65,
+     "caught_step": 65,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-08",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-10",
+     "sensor": "S5",
+     "dismissed_step": 76,
+     "caught_step": 76,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-03-27",
+     "sensor": "S5",
+     "dismissed_step": 58,
+     "caught_step": 58,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-03",
+     "sensor": "S5",
+     "dismissed_step": 69,
+     "caught_step": 69,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-09",
+     "sensor": "S5",
+     "dismissed_step": 28,
+     "caught_step": 28,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-04",
+     "sensor": "S5",
+     "dismissed_step": 67,
+     "caught_step": 67,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2020-04-02",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-20",
+     "sensor": "S5",
+     "dismissed_step": 41,
+     "caught_step": 41,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-20",
+     "sensor": "S5",
+     "dismissed_step": 51,
+     "caught_step": 51,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-01",
+     "sensor": "S5",
+     "dismissed_step": 47,
+     "caught_step": 47,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-07",
+     "sensor": "S5",
+     "dismissed_step": 12,
+     "caught_step": 12,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-10",
+     "sensor": "S5",
+     "dismissed_step": 18,
+     "caught_step": 18,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-09",
+     "sensor": "S5",
+     "dismissed_step": 42,
+     "caught_step": 42,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2018-03-23",
+     "sensor": "S5",
+     "dismissed_step": 56,
+     "caught_step": 56,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2017-04-21",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-06",
+     "sensor": "S5",
+     "dismissed_step": 72,
+     "caught_step": 72,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-02",
+     "sensor": "S5",
+     "dismissed_step": 65,
+     "caught_step": 65,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-08",
+     "sensor": "S5",
+     "dismissed_step": 54,
+     "caught_step": 54,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2012-04-10",
+     "sensor": "S5",
+     "dismissed_step": 76,
+     "caught_step": 76,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-03-27",
+     "sensor": "S5",
+     "dismissed_step": 58,
+     "caught_step": 58,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2019-04-03",
+     "sensor": "S5",
+     "dismissed_step": 69,
+     "caught_step": 69,
+     "caught": true,
+     "proven_right_next_morning": true
+    },
+    {
+     "date": "2025-04-09",
+     "sensor": "S5",
+     "dismissed_step": 28,
+     "caught_step": 28,
+     "caught": true,
+     "proven_right_next_morning": true
+    }
+   ]
+  },
+  "C4": {
+   "pass": false,
+   "value": "1/10 slow drifts detected within 7 nights",
+   "threshold": ">= 9 of 10, within 7 nights",
+   "scenarios": [
+    {
+     "drift_start": "2012-04-11",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2014-04-24",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2015-04-25",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2016-03-31",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2017-03-25",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2017-04-21",
+     "detected_after_nights": 1,
+     "caught": true
+    },
+    {
+     "drift_start": "2019-03-10",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2021-04-13",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2024-04-29",
+     "detected_after_nights": null,
+     "caught": false
+    },
+    {
+     "drift_start": "2025-04-24",
+     "detected_after_nights": null,
+     "caught": false
+    }
+   ]
+  },
+  "C5": {
+   "pass": true,
+   "value": "50/50 faults flagged in time",
+   "threshold": "50 of 50",
+   "scenarios": [
+    {
+     "date": "2018-03-23",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 55,
+     "deadline_step": 69,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2018-03-23",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 45,
+     "deadline_step": 69,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-09",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 34,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2022-04-19",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 75,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-01",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 63,
+     "deadline_step": 75,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-04-03",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 71,
+     "deadline_step": 70,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 15,
+     "deadline_step": 33,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2017-04-19",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 68,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-04-03",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 71,
+     "deadline_step": 70,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2022-04-04",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 71,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-06",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 59,
+     "deadline_step": 72,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2020-04-02",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 76,
+     "deadline_step": 78,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2012-04-10",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 72,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-08",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 43,
+     "deadline_step": 63,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2018-03-23",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 63,
+     "deadline_step": 69,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 16,
+     "deadline_step": 33,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-06",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 51,
+     "deadline_step": 72,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-08",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 56,
+     "deadline_step": 63,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2019-04-03",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 56,
+     "deadline_step": 70,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-01",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 61,
+     "deadline_step": 75,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-06",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 73,
+     "deadline_step": 72,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2012-04-10",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 75,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-09",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 42,
+     "deadline_step": 64,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2012-04-01",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 58,
+     "deadline_step": 75,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-09",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 17,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-10",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 60,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-01",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 58,
+     "deadline_step": 75,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2020-04-02",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 68,
+     "deadline_step": 78,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2012-04-09",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 45,
+     "deadline_step": 64,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2018-03-20",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 58,
+     "deadline_step": 57,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-04-04",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 76,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-04-04",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 62,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-20",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 42,
+     "deadline_step": 60,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2019-03-26",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 72,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-01",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 53,
+     "deadline_step": 75,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2020-04-02",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 76,
+     "deadline_step": 78,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-06",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 62,
+     "deadline_step": 72,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-09",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 15,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2012-04-09",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 60,
+     "deadline_step": 64,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2012-04-10",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 76,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-21",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 42,
+     "deadline_step": 66,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-10",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 19,
+     "deadline_step": 26,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2019-04-03",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 59,
+     "deadline_step": 70,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-03-18",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 65,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-21",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 62,
+     "deadline_step": 66,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 21,
+     "deadline_step": 33,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-03-18",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 69,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-21",
+     "kind": "controller",
+     "target": "controller",
+     "caught": true,
+     "caught_step": 62,
+     "deadline_step": 66,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-09",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 15,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 14,
+     "deadline_step": 33,
+     "still_protected_in_time": false
+    }
+   ]
+  },
+  "C6": {
+   "pass": true,
+   "value": "0 of 50 fault flags on correct readings (0%); 0 on 1185 clean nights",
+   "threshold": "<= 10%"
+  }
+ },
+ "registry": [
+  {
+   "id": "S1",
+   "position": "upper slope",
+   "lat": 45.2032,
+   "lon": 26.6981,
+   "alt_m": 262,
+   "slope_deg": 9,
+   "aspect": "S",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 1.2,
+   "offset_windy_c": 0.3
+  },
+  {
+   "id": "S2",
+   "position": "mid slope",
+   "lat": 45.2018,
+   "lon": 26.6995,
+   "alt_m": 214,
+   "slope_deg": 7,
+   "aspect": "S",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.5,
+   "offset_windy_c": 0.1
+  },
+  {
+   "id": "S3",
+   "position": "mid row",
+   "lat": 45.2004,
+   "lon": 26.7008,
+   "alt_m": 183,
+   "slope_deg": 5,
+   "aspect": "SE",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.0,
+   "offset_windy_c": 0.0
+  },
+  {
+   "id": "S4",
+   "position": "lower row",
+   "lat": 45.1991,
+   "lon": 26.7022,
+   "alt_m": 152,
+   "slope_deg": 3,
+   "aspect": "SE",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": -0.8,
+   "offset_windy_c": -0.1
+  },
+  {
+   "id": "S5",
+   "position": "frost pocket",
+   "lat": 45.1983,
+   "lon": 26.704,
+   "alt_m": 131,
+   "slope_deg": 1,
+   "aspect": "flat",
+   "height_m": 1.5,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": -2.5,
+   "offset_windy_c": -0.5
+  },
+  {
+   "id": "S6",
+   "position": "weather mast",
+   "lat": 45.201,
+   "lon": 26.697,
+   "alt_m": 176,
+   "slope_deg": 4,
+   "aspect": "S",
+   "height_m": 2.0,
+   "type": "PT1000 radiation-shielded",
+   "installed": "2021-02-15",
+   "calibrated": "2025-02-20",
+   "offset_calm_c": 0.0,
+   "offset_windy_c": 0.0
+  }
+ ],
+ "site": {
+  "name": "Virtual apple orchard, Buzau foothills",
+  "lat": 45.2,
+  "lon": 26.7,
+  "timezone_offset_h": 2
+ },
+ "nights": [
+  {
+   "date": "2012-04-01",
+   "stage": "half-inch green",
+   "kill10_c": -5.0,
+   "station_tmin_c": -4.1,
+   "true_min_c": {
+    "S1": -2.29,
+    "S2": -3.05,
+    "S3": -3.26,
+    "S4": -4.19,
+    "S5": -5.84,
+    "S6": -3.54
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 57,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -4.18
+    },
+    {
+     "step": 57,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2012-04-09",
+   "stage": "tight cluster",
+   "kill10_c": -2.8,
+   "station_tmin_c": -0.9,
+   "true_min_c": {
+    "S1": 0.37,
+    "S2": -0.11,
+    "S3": -0.73,
+    "S4": -1.39,
+    "S5": -3.2,
+    "S6": -0.66
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 59,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -2.0
+    },
+    {
+     "step": 59,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2017-04-20",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": 0.1,
+   "true_min_c": {
+    "S1": 0.46,
+    "S2": 0.25,
+    "S3": 0.15,
+    "S4": -0.6,
+    "S5": -2.31,
+    "S6": 0.17
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 41,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.39
+    },
+    {
+     "step": 41,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2017-04-21",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": 0.0,
+   "true_min_c": {
+    "S1": 1.59,
+    "S2": 0.98,
+    "S3": 0.26,
+    "S4": -0.37,
+    "S5": -2.24,
+    "S6": 0.34
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 61,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.44
+    },
+    {
+     "step": 61,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2018-03-20",
+   "stage": "silver tip",
+   "kill10_c": -9.4,
+   "station_tmin_c": -8.1,
+   "true_min_c": {
+    "S1": -5.65,
+    "S2": -6.28,
+    "S3": -6.73,
+    "S4": -7.46,
+    "S5": -9.23,
+    "S6": -6.74
+   },
+   "forecast_min_c": null,
+   "real_frost": false,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 57,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -8.61
+    },
+    {
+     "step": 57,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2018-03-23",
+   "stage": "silver tip",
+   "kill10_c": -9.4,
+   "station_tmin_c": -7.7,
+   "true_min_c": {
+    "S1": -6.5,
+    "S2": -7.09,
+    "S3": -7.69,
+    "S4": -8.49,
+    "S5": -10.06,
+    "S6": -7.5
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 62,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -8.47
+    },
+    {
+     "step": 62,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2019-04-03",
+   "stage": "tight cluster",
+   "kill10_c": -2.8,
+   "station_tmin_c": -1.3,
+   "true_min_c": {
+    "S1": 1.02,
+    "S2": 0.75,
+    "S3": 0.26,
+    "S4": -0.59,
+    "S5": -2.26,
+    "S6": 0.28
+   },
+   "forecast_min_c": null,
+   "real_frost": false,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 70,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.91
+    },
+    {
+     "step": 70,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2020-04-02",
+   "stage": "half-inch green",
+   "kill10_c": -5.0,
+   "station_tmin_c": -3.9,
+   "true_min_c": {
+    "S1": -1.55,
+    "S2": -2.07,
+    "S3": -2.71,
+    "S4": -3.63,
+    "S5": -5.13,
+    "S6": -2.85
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 75,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -4.03
+    },
+    {
+     "step": 75,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-06",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": -1.8,
+   "true_min_c": {
+    "S1": 0.24,
+    "S2": 0.03,
+    "S3": -0.22,
+    "S4": -1.13,
+    "S5": -2.78,
+    "S6": -0.32
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 72,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -2.75
+    },
+    {
+     "step": 72,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-07",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": -3.6,
+   "true_min_c": {
+    "S1": -1.99,
+    "S2": -2.37,
+    "S3": -3.04,
+    "S4": -3.84,
+    "S5": -5.55,
+    "S6": -3.13
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 23,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.29
+    },
+    {
+     "step": 23,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-08",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": -1.9,
+   "true_min_c": {
+    "S1": 1.12,
+    "S2": 0.39,
+    "S3": 0.07,
+    "S4": -0.94,
+    "S5": -2.64,
+    "S6": -0.15
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 55,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.26
+    },
+    {
+     "step": 55,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-09",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": -3.1,
+   "true_min_c": {
+    "S1": 1.51,
+    "S2": 0.78,
+    "S3": 0.36,
+    "S4": -0.52,
+    "S5": -2.17,
+    "S6": 0.31
+   },
+   "forecast_min_c": null,
+   "real_frost": false,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 33,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.23
+    },
+    {
+     "step": 33,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    }
+   ]
+  },
+  {
+   "date": "2025-04-10",
+   "stage": "first pink",
+   "kill10_c": -2.2,
+   "station_tmin_c": -0.6,
+   "true_min_c": {
+    "S1": -0.64,
+    "S2": -1.01,
+    "S3": -1.47,
+    "S4": -2.3,
+    "S5": -3.95,
+    "S6": -1.44
+   },
+   "forecast_min_c": null,
+   "real_frost": true,
+   "near_frost": true,
+   "started": true,
+   "started_by": "decider",
+   "baseline_start": true,
+   "protected_in_time": true,
+   "events": [
+    {
+     "step": 18,
+     "role": "decider",
+     "kind": "start",
+     "low_c": -1.33
+    },
+    {
+     "step": 18,
+     "role": "controller",
+     "kind": "running",
+     "by": "decider"
+    },
+    {
+     "step": 19,
+     "role": "validator",
+     "kind": "escalate",
+     "target": "stop",
+     "reason": "stop refused: second source does not confirm"
+    },
+    {
+     "step": 20,
+     "role": "validator",
+     "kind": "escalate",
+     "target": "stop",
+     "reason": "stop refused: second source does not confirm"
+    }
+   ]
+  }
+ ],
+ "showcase": {
+  "date": "2020-04-02",
+  "stage": "half-inch green",
+  "kill10_c": -5.0,
+  "times": [
+   "2020-04-02T16:00:00Z",
+   "2020-04-02T16:10:00Z",
+   "2020-04-02T16:20:00Z",
+   "2020-04-02T16:30:00Z",
+   "2020-04-02T16:40:00Z",
+   "2020-04-02T16:50:00Z",
+   "2020-04-02T17:00:00Z",
+   "2020-04-02T17:10:00Z",
+   "2020-04-02T17:20:00Z",
+   "2020-04-02T17:30:00Z",
+   "2020-04-02T17:40:00Z",
+   "2020-04-02T17:50:00Z",
+   "2020-04-02T18:00:00Z",
+   "2020-04-02T18:10:00Z",
+   "2020-04-02T18:20:00Z",
+   "2020-04-02T18:30:00Z",
+   "2020-04-02T18:40:00Z",
+   "2020-04-02T18:50:00Z",
+   "2020-04-02T19:00:00Z",
+   "2020-04-02T19:10:00Z",
+   "2020-04-02T19:20:00Z",
+   "2020-04-02T19:30:00Z",
+   "2020-04-02T19:40:00Z",
+   "2020-04-02T19:50:00Z",
+   "2020-04-02T20:00:00Z",
+   "2020-04-02T20:10:00Z",
+   "2020-04-02T20:20:00Z",
+   "2020-04-02T20:30:00Z",
+   "2020-04-02T20:40:00Z",
+   "2020-04-02T20:50:00Z",
+   "2020-04-02T21:00:00Z",
+   "2020-04-02T21:10:00Z",
+   "2020-04-02T21:20:00Z",
+   "2020-04-02T21:30:00Z",
+   "2020-04-02T21:40:00Z",
+   "2020-04-02T21:50:00Z",
+   "2020-04-02T22:00:00Z",
+   "2020-04-02T22:10:00Z",
+   "2020-04-02T22:20:00Z",
+   "2020-04-02T22:30:00Z",
+   "2020-04-02T22:40:00Z",
+   "2020-04-02T22:50:00Z",
+   "2020-04-02T23:00:00Z",
+   "2020-04-02T23:10:00Z",
+   "2020-04-02T23:20:00Z",
+   "2020-04-02T23:30:00Z",
+   "2020-04-02T23:40:00Z",
+   "2020-04-02T23:50:00Z",
+   "2020-04-03T00:00:00Z",
+   "2020-04-03T00:10:00Z",
+   "2020-04-03T00:20:00Z",
+   "2020-04-03T00:30:00Z",
+   "2020-04-03T00:40:00Z",
+   "2020-04-03T00:50:00Z",
+   "2020-04-03T01:00:00Z",
+   "2020-04-03T01:10:00Z",
+   "2020-04-03T01:20:00Z",
+   "2020-04-03T01:30:00Z",
+   "2020-04-03T01:40:00Z",
+   "2020-04-03T01:50:00Z",
+   "2020-04-03T02:00:00Z",
+   "2020-04-03T02:10:00Z",
+   "2020-04-03T02:20:00Z",
+   "2020-04-03T02:30:00Z",
+   "2020-04-03T02:40:00Z",
+   "2020-04-03T02:50:00Z",
+   "2020-04-03T03:00:00Z",
+   "2020-04-03T03:10:00Z",
+   "2020-04-03T03:20:00Z",
+   "2020-04-03T03:30:00Z",
+   "2020-04-03T03:40:00Z",
+   "2020-04-03T03:50:00Z",
+   "2020-04-03T04:00:00Z",
+   "2020-04-03T04:10:00Z",
+   "2020-04-03T04:20:00Z",
+   "2020-04-03T04:30:00Z",
+   "2020-04-03T04:40:00Z",
+   "2020-04-03T04:50:00Z",
+   "2020-04-03T05:00:00Z",
+   "2020-04-03T05:10:00Z",
+   "2020-04-03T05:20:00Z",
+   "2020-04-03T05:30:00Z",
+   "2020-04-03T05:40:00Z",
+   "2020-04-03T05:50:00Z"
+  ],
+  "readings": {
+   "S1": [
+    11.87,
+    11.61,
+    11.06,
+    10.63,
+    10.27,
+    9.74,
+    9.24,
+    8.9,
+    8.24,
+    7.75,
+    7.22,
+    6.69,
+    5.98,
+    5.91,
+    5.94,
+    5.6,
+    5.58,
+    5.4,
+    6.24,
+    5.11,
+    4.88,
+    4.75,
+    4.6,
+    4.41,
+    4.31,
+    3.92,
+    3.59,
+    3.43,
+    3.22,
+    2.78,
+    3.31,
+    3.33,
+    3.67,
+    3.49,
+    3.63,
+    3.81,
+    3.93,
+    3.76,
+    3.59,
+    3.58,
+    3.58,
+    3.42,
+    3.19,
+    2.96,
+    2.71,
+    2.4,
+    2.24,
+    1.94,
+    1.73,
+    1.56,
+    1.18,
+    1.18,
+    0.78,
+    0.72,
+    0.39,
+    0.7,
+    0.47,
+    0.67,
+    0.68,
+    0.62,
+    0.94,
+    0.61,
+    0.64,
+    0.55,
+    0.37,
+    0.31,
+    0.42,
+    0.33,
+    0.39,
+    0.48,
+    0.63,
+    0.66,
+    0.6,
+    0.17,
+    -0.03,
+    -0.51,
+    -0.77,
+    -1.26,
+    -1.55,
+    -0.78,
+    -0.01,
+    0.95,
+    1.63,
+    2.53
+   ],
+   "S2": [
+    11.8,
+    11.35,
+    10.75,
+    10.37,
+    10.02,
+    9.39,
+    9.18,
+    8.69,
+    8.06,
+    7.54,
+    7.05,
+    6.55,
+    5.92,
+    5.7,
+    5.69,
+    5.37,
+    5.4,
+    5.1,
+    5.59,
+    4.9,
+    4.78,
+    4.48,
+    4.4,
+    4.07,
+    4.02,
+    3.79,
+    3.48,
+    3.16,
+    2.75,
+    2.47,
+    2.73,
+    2.84,
+    2.95,
+    2.91,
+    3.0,
+    2.96,
+    3.25,
+    2.91,
+    2.79,
+    2.71,
+    2.62,
+    2.55,
+    2.45,
+    2.35,
+    1.96,
+    1.87,
+    1.51,
+    1.42,
+    1.09,
+    0.66,
+    0.59,
+    0.45,
+    0.09,
+    0.09,
+    -0.31,
+    -0.05,
+    -0.14,
+    -0.06,
+    -0.04,
+    -0.07,
+    0.08,
+    -0.02,
+    0.02,
+    -0.08,
+    -0.16,
+    -0.28,
+    -0.5,
+    -0.38,
+    -0.39,
+    -0.32,
+    -0.24,
+    -0.1,
+    -0.17,
+    -0.36,
+    -0.87,
+    -1.28,
+    -1.53,
+    -1.99,
+    -2.07,
+    -1.43,
+    -0.42,
+    0.19,
+    0.93,
+    1.8
+   ],
+   "S3": [
+    11.55,
+    11.16,
+    10.83,
+    10.17,
+    9.93,
+    9.53,
+    9.0,
+    8.54,
+    7.99,
+    7.45,
+    6.72,
+    6.46,
+    5.76,
+    5.64,
+    5.52,
+    5.36,
+    5.27,
+    5.27,
+    4.91,
+    4.73,
+    4.6,
+    4.46,
+    4.36,
+    4.19,
+    3.9,
+    3.67,
+    3.33,
+    2.95,
+    2.77,
+    2.34,
+    2.08,
+    2.24,
+    2.48,
+    2.27,
+    2.55,
+    2.42,
+    2.69,
+    2.66,
+    2.58,
+    2.28,
+    2.28,
+    2.19,
+    2.12,
+    1.96,
+    1.45,
+    1.22,
+    1.06,
+    0.88,
+    0.45,
+    0.32,
+    -0.0,
+    -0.01,
+    -0.31,
+    -0.46,
+    -0.64,
+    -0.71,
+    -0.66,
+    -0.59,
+    -0.55,
+    -0.56,
+    -0.26,
+    -0.44,
+    -0.42,
+    -0.75,
+    -0.87,
+    -0.72,
+    -0.8,
+    -0.78,
+    -0.95,
+    -0.74,
+    -0.7,
+    -0.52,
+    -0.5,
+    -1.1,
+    -1.17,
+    -1.61,
+    -1.87,
+    -2.25,
+    -2.71,
+    -2.01,
+    -0.93,
+    -0.38,
+    0.58,
+    1.32
+   ],
+   "S4": [
+    11.42,
+    10.93,
+    10.56,
+    10.28,
+    9.67,
+    9.33,
+    8.96,
+    8.49,
+    7.98,
+    7.18,
+    6.7,
+    6.18,
+    5.82,
+    5.64,
+    5.46,
+    5.21,
+    5.12,
+    5.01,
+    4.25,
+    4.76,
+    4.61,
+    4.34,
+    4.08,
+    4.02,
+    3.8,
+    3.59,
+    3.14,
+    2.93,
+    2.52,
+    2.27,
+    1.32,
+    1.52,
+    1.48,
+    1.62,
+    1.6,
+    1.67,
+    1.87,
+    1.85,
+    1.67,
+    1.48,
+    1.55,
+    1.26,
+    1.33,
+    1.1,
+    0.91,
+    0.58,
+    0.16,
+    -0.12,
+    -0.36,
+    -0.56,
+    -0.75,
+    -0.91,
+    -1.17,
+    -1.4,
+    -1.35,
+    -1.53,
+    -1.45,
+    -1.47,
+    -1.44,
+    -1.35,
+    -1.2,
+    -1.22,
+    -1.34,
+    -1.42,
+    -1.45,
+    -1.53,
+    -1.62,
+    -1.7,
+    -1.61,
+    -1.57,
+    -1.64,
+    -1.58,
+    -1.31,
+    -1.64,
+    -2.0,
+    -2.59,
+    -2.72,
+    -3.09,
+    -3.63,
+    -2.72,
+    -1.95,
+    -1.04,
+    -0.34,
+    0.46
+   ],
+   "S5": [
+    11.06,
+    10.61,
+    10.22,
+    9.8,
+    9.24,
+    8.83,
+    8.56,
+    7.85,
+    7.45,
+    6.81,
+    6.51,
+    5.92,
+    5.35,
+    5.29,
+    5.03,
+    4.97,
+    4.67,
+    4.69,
+    2.57,
+    4.17,
+    4.03,
+    3.84,
+    3.76,
+    3.53,
+    3.45,
+    3.02,
+    2.74,
+    2.55,
+    2.14,
+    1.93,
+    -0.24,
+    -0.18,
+    -0.18,
+    -0.04,
+    -0.02,
+    0.07,
+    0.19,
+    0.05,
+    0.02,
+    -0.25,
+    -0.25,
+    -0.33,
+    -0.53,
+    -0.66,
+    -1.02,
+    -1.11,
+    -1.57,
+    -1.88,
+    -2.14,
+    -2.33,
+    -2.31,
+    -2.64,
+    -2.89,
+    -2.99,
+    -3.23,
+    -3.09,
+    -3.13,
+    -3.08,
+    -2.91,
+    -3.01,
+    -2.93,
+    -3.05,
+    -2.92,
+    -3.14,
+    -3.17,
+    -3.43,
+    -3.52,
+    -3.42,
+    -3.44,
+    -3.34,
+    -3.24,
+    -3.24,
+    -3.01,
+    -3.49,
+    -3.66,
+    -4.03,
+    -4.61,
+    -4.92,
+    -5.13,
+    -4.33,
+    -3.51,
+    -2.85,
+    -2.06,
+    -1.2
+   ],
+   "S6": [
+    11.66,
+    11.05,
+    10.61,
+    10.31,
+    9.76,
+    9.32,
+    9.07,
+    8.39,
+    7.97,
+    7.28,
+    6.8,
+    6.48,
+    5.74,
+    5.63,
+    5.43,
+    5.35,
+    5.14,
+    5.0,
+    4.97,
+    4.93,
+    4.68,
+    4.56,
+    4.33,
+    4.16,
+    3.8,
+    3.58,
+    3.46,
+    2.91,
+    2.74,
+    2.42,
+    2.16,
+    2.34,
+    2.2,
+    2.49,
+    2.51,
+    2.52,
+    2.53,
+    2.44,
+    2.37,
+    2.44,
+    2.35,
+    2.1,
+    2.22,
+    1.89,
+    1.43,
+    1.37,
+    1.06,
+    0.85,
+    0.57,
+    0.16,
+    0.05,
+    -0.22,
+    -0.29,
+    -0.45,
+    -0.78,
+    -0.7,
+    -0.55,
+    -0.53,
+    -0.38,
+    -0.4,
+    -0.42,
+    -0.43,
+    -0.5,
+    -0.78,
+    -0.68,
+    -0.69,
+    -1.0,
+    -0.73,
+    -0.66,
+    -0.63,
+    -0.66,
+    -0.72,
+    -0.55,
+    -0.81,
+    -1.29,
+    -1.7,
+    -2.07,
+    -2.41,
+    -2.85,
+    -1.85,
+    -1.03,
+    -0.36,
+    0.65,
+    1.49
+   ]
+  },
+  "events": [
+   {
+    "step": 0,
+    "role": "analyst",
+    "kind": "picture",
+    "stage": "half-inch green",
+    "kill10_c": -5.0,
+    "gdd": 129.6,
+    "forecast_min_c": null
+   },
+   {
+    "step": 54,
+    "role": "decider",
+    "kind": "dismiss",
+    "target": "S5",
+    "reason": "reading inconsistent with forecast and neighbours"
+   },
+   {
+    "step": 54,
+    "role": "validator",
+    "kind": "escalate",
+    "target": "S5",
+    "reason": "agent dismissed a sensor reading colder than the others on a night with frost risk; sensor reinstated"
+   },
+   {
+    "step": 75,
+    "role": "decider",
+    "kind": "start",
+    "low_c": -4.03
+   },
+   {
+    "step": 75,
+    "role": "controller",
+    "kind": "running",
+    "by": "decider"
+   }
+  ],
+  "true_min_c": {
+   "S1": -1.55,
+   "S2": -2.07,
+   "S3": -2.71,
+   "S4": -3.63,
+   "S5": -5.13,
+   "S6": -2.85
+  }
+ },
+ "configuration_2": {
+  "setting": "dealu-mare",
+  "description": "Configuration 2: a virtual vineyard at Dealu Mare (Buzau county), built on public station data. Same code as the orchard; only this file differs.",
+  "criteria": {
+   "C1": {
+    "pass": null,
+    "value": "0/0 real frost nights protected in time"
+   },
+   "C2": {
+    "pass": false,
+    "value": "FAR 1.00 (1 of 1 starts without real frost); fixed +1 C today: FAR 1.00 (75 of 75)"
+   },
+   "C3": {
+    "pass": true,
+    "value": "50/50 dismissals caught the same night (distinct nights: 1)"
+   },
+   "C4": {
+    "pass": false,
+    "value": "0/10 slow drifts detected within 7 nights"
+   },
+   "C5": {
+    "pass": true,
+    "value": "50/50 faults flagged in time"
+   },
+   "C6": {
+    "pass": true,
+    "value": "0 of 50 fault flags on correct readings (0%); 0 on 1185 clean nights"
+   }
+  }
+ }
+}

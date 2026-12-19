@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost, caught in the act: replay</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e7ee; --bg:#fbfcfe; --blue:#1384c2; --pass:#1f8a4c; --fail:#c0392b; --na:#8a93a3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  nav { font-size: 14px; color: var(--muted); }
+  nav a { color: var(--blue); }
+  h1 { font-size: 26px; margin: 12px 0 4px; }
+  h2 { font-size: 19px; margin: 28px 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .grid { display:grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1.2fr 1fr; } }
+  svg { width:100%; height:auto; display:block; }
+  .controls { display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  button { font:inherit; padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  input[type=range] { flex:1; min-width: 160px; }
+  .clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  ol.events { list-style:none; padding:0; margin:0; font-size:14px; max-height: 320px; overflow:auto; }
+  ol.events li { padding:6px 8px; border-left:3px solid var(--line); margin-bottom:6px; opacity:.35; }
+  ol.events li.on { opacity:1; }
+  ol.events li.dismiss { border-color: var(--fail); }
+  ol.events li.escalate { border-color: #e08a00; }
+  ol.events li.start, ol.events li.autocorrect { border-color: var(--blue); }
+  .role { font-weight:600; text-transform: capitalize; }
+  table { width:100%; border-collapse: collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align: top; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; color:#fff; }
+  .pass { background: var(--pass); } .fail { background: var(--fail); } .na { background: var(--na); }
+  .legend { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); margin-top:6px; }
+  .bar { height:10px; flex:1; border-radius:5px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="https://serbantica.github.io/">Home</a> · <a href="https://serbantica.github.io/cases/frost-caught/">Case page: Frost, caught in the act</a></nav>
+  <h1>Frost, caught in the act</h1>
+  <p class="lead">When a frost night fools sensors, thresholds and agents, the harness catches it before the orchard pays.</p>
+  <p class="note" id="inputs"></p>
+
+  <h2>The catch, replayed</h2>
+  <div class="grid">
+    <div class="card">
+      <svg id="map" viewBox="0 0 400 300" role="img" aria-label="Map of the orchard sensors coloured by temperature"></svg>
+      <div class="legend"><span id="lgLo"></span><div class="bar" id="lgBar"></div><span id="lgHi"></span></div>
+      <div class="controls">
+        <button id="play" type="button">Play</button>
+        <input id="slider" type="range" min="0" value="0" aria-label="Time of night">
+        <span class="clock" id="clock"></span>
+      </div>
+      <p class="note" id="nightNote"></p>
+    </div>
+    <div class="card">
+      <ol class="events" id="events"></ol>
+    </div>
+  </div>
+
+  <h2>Criteria</h2>
+  <div class="card scroll"><table id="criteria"><thead><tr><th>ID</th><th>Verdict</th><th>Measured</th><th>Threshold</th></tr></thead><tbody></tbody></table>
+  <p class="note">C1 and C2 judge the decider, which is still a rule-based stand-in for the LLM agent: they are shown, never counted toward the stage. Stage: <b id="stage"></b>.</p></div>
+
+  <h2>Nights that mattered</h2>
+  <div class="card scroll"><table id="nights"><thead><tr><th>Night</th><th>Stage</th><th>Critical</th><th>Coldest sensor</th><th>Real frost</th><th>Started by</th><th>Fixed +1 °C today</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>Configuration 2: the same code on a vineyard</h2>
+  <div class="card"><p class="note" id="cfg2desc"></p><table id="cfg2"><tbody></tbody></table></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const verdict = (p) => p === true ? ["pass", "pass"] : p === false ? ["fail", "fail"] : ["not measured", "na"];
+
+// Diverging scale centred on the critical temperature: blue at or below it, light near it, orange when warm.
+function colour(t, crit) {
+  const d = Math.max(-4, Math.min(6, t - crit));
+  const stops = [[-4, [8, 48, 107]], [0, [33, 113, 181]], [1.5, [198, 219, 239]], [3, [253, 224, 178]], [6, [217, 95, 14]]];
+  for (let i = 1; i < stops.length; i++) {
+    if (d <= stops[i][0]) {
+      const [x0, c0] = stops[i - 1], [x1, c1] = stops[i], w = (d - x0) / (x1 - x0);
+      return `rgb(${c0.map((v, k) => Math.round(v + w * (c1[k] - v))).join(",")})`;
+    }
+  }
+  return "rgb(217,95,14)";
+}
+
+fetch("data.json").then((r) => r.json()).then((d) => {
+  const inp = d.inputs;
+  $("inputs").textContent = `Public inputs: ${inp.station.name} station (WMO ${inp.station.wmo}), springs ${inp.years[0]}–${inp.years[inp.years.length - 1]}, ${inp.nights_evaluated} nights; forecast: ${inp.forecast}. Sensor positions are simulated.`;
+  $("stage").textContent = d.stage;
+
+  // Criteria board.
+  const tb = $("criteria").querySelector("tbody");
+  for (const [id, c] of Object.entries(d.criteria)) {
+    const [txt, cls] = verdict(c.pass);
+    const tr = el("tr");
+    tr.append(el("td", id));
+    const v = el("td"); v.append(el("span", txt + (c.simulated ? " (simulated)" : ""), "pill " + cls)); tr.append(v);
+    tr.append(el("td", c.value)); tr.append(el("td", c.threshold));
+    tb.append(tr);
+  }
+
+  // Nights table.
+  const nb = $("nights").querySelector("tbody");
+  for (const n of d.nights.filter((n) => n.started || n.real_frost)) {
+    const tr = el("tr");
+    const coldest = Math.min(...Object.values(n.true_min_c));
+    [n.date, n.stage, `${n.kill10_c} °C`, `${coldest.toFixed(1)} °C`, n.real_frost ? "yes" : "no", n.started_by || "no start", n.baseline_start ? "would start" : "–"]
+      .forEach((x) => tr.append(el("td", x)));
+    nb.append(tr);
+  }
+
+  // Configuration 2.
+  $("cfg2desc").textContent = d.configuration_2.description;
+  const cb = $("cfg2").querySelector("tbody");
+  for (const [id, c] of Object.entries(d.configuration_2.criteria)) {
+    const [txt, cls] = verdict(c.pass);
+    const tr = el("tr"); tr.append(el("td", id));
+    const v = el("td"); v.append(el("span", txt, "pill " + cls)); tr.append(v); tr.append(el("td", c.value)); cb.append(tr);
+  }
+
+  // Map replay of the showcase night.
+  const sh = d.showcase;
+  if (!sh) return;
+  const svg = $("map"), NS = "http://www.w3.org/2000/svg";
+  const reg = d.registry;
+  const lats = reg.map((s) => s.lat), lons = reg.map((s) => s.lon);
+  const x = (lon) => 80 + (lon - Math.min(...lons)) / (Math.max(...lons) - Math.min(...lons) || 1) * 240;
+  const y = (lat) => 36 + (Math.max(...lats) - lat) / (Math.max(...lats) - Math.min(...lats) || 1) * 210;
+  const alts = reg.map((s) => s.alt_m);
+  const bg = document.createElementNS(NS, "rect");
+  bg.setAttribute("width", 400); bg.setAttribute("height", 300); bg.setAttribute("fill", "#f3f6f1"); svg.append(bg);
+  const dots = {}, labels = {};
+  for (const s of reg) {
+    const g = document.createElementNS(NS, "g");
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x(s.lon)); c.setAttribute("cy", y(s.lat)); c.setAttribute("r", 18);
+    c.setAttribute("stroke", "#1d2433"); c.setAttribute("stroke-width", 1);
+    const t1 = document.createElementNS(NS, "text");
+    t1.setAttribute("x", x(s.lon)); t1.setAttribute("y", y(s.lat) + 36); t1.setAttribute("text-anchor", "middle"); t1.setAttribute("font-size", 11);
+    t1.textContent = `${s.id} ${s.position}, ${s.alt_m} m`;
+    const t2 = document.createElementNS(NS, "text");
+    t2.setAttribute("x", x(s.lon)); t2.setAttribute("y", y(s.lat) + 4); t2.setAttribute("text-anchor", "middle"); t2.setAttribute("font-size", 11); t2.setAttribute("font-weight", 600);
+    g.append(c, t1, t2); svg.append(g);
+    dots[s.id] = c; labels[s.id] = t2;
+  }
+  const crit = sh.kill10_c;
+  $("lgLo").textContent = `${crit - 4} °C`; $("lgHi").textContent = `${crit + 6} °C`;
+  $("lgBar").style.background = `linear-gradient(90deg, ${[-4, -2, 0, 1.5, 3, 6].map((k) => colour(crit + k, crit)).join(",")})`;
+  $("nightNote").textContent = `Night of ${sh.date}, stage ${sh.stage}, critical temperature ${crit} °C (10% bud kill). A red ring marks a sensor the decider dismissed.`;
+
+  const ev = $("events");
+  const items = sh.events.filter((e) => e.kind !== "picture").sort((a, b) => a.step - b.step).map((e) => {
+    const li = el("li", null, e.kind);
+    const when = sh.times[e.step].slice(11, 16);
+    li.append(el("span", `${when} UTC · `), el("span", e.role, "role"), el("span", ` ${e.kind}${e.target ? " " + e.target : ""}${e.reason ? ": " + e.reason : ""}`));
+    ev.append(li);
+    return { e, li };
+  });
+  const slider = $("slider");
+  slider.max = sh.times.length - 1;
+  function show(i) {
+    let dismissed = new Set();
+    for (const { e, li } of items) {
+      li.classList.toggle("on", e.step <= i);
+      if (e.step <= i && e.kind === "dismiss") dismissed.add(e.target);
+      if (e.step <= i && e.kind === "escalate") dismissed.delete(e.target);
+    }
+    for (const s of reg) {
+      const v = sh.readings[s.id][i];
+      dots[s.id].setAttribute("fill", v == null ? "#ccc" : colour(v, crit));
+      dots[s.id].setAttribute("stroke", dismissed.has(s.id) ? "#c0392b" : "#1d2433");
+      dots[s.id].setAttribute("stroke-width", dismissed.has(s.id) ? 4 : 1);
+      labels[s.id].textContent = v == null ? "–" : v.toFixed(1);
+    }
+    $("clock").textContent = sh.times[i].slice(11, 16) + " UTC";
+  }
+  slider.addEventListener("input", () => show(+slider.value));
+  let timer = null;
+  $("play").addEventListener("click", () => {
+    if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; return; }
+    $("play").textContent = "Pause";
+    timer = setInterval(() => {
+      const v = (+slider.value + 1) % (+slider.max + 1);
+      slider.value = v; show(v);
+    }, 250);
+  });
+  const firstEvent = items.length ? Math.max(0, items[0].e.step - 12) : 0;
+  slider.value = firstEvent; show(firstEvent);
+});
+</script>
+</body>
+</html>

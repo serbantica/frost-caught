@@ -1,0 +1,10 @@
+# Criteria change log
+
+Every change to a criterion or a threshold, with the level at which it was made (charter §6). A threshold is never lowered silently.
+
+| Date | Criterion | Before → after | Level (implementation / criteria / intent) | Reason |
+|---|---|---|---|---|
+| 2026-12-19 | C1–C6 | none → as in README section C | criteria | Agreed with the intent owner in the blueprint. C2 first proposed as ">= 50% fewer needless starts than fixed thresholds"; replaced by FAR <= 0.10 because 50% had no published source. |
+| 2026-12-19 | Safety net | fixed -1 °C → stage critical temperature + 0.5 °C | implementation | First run: a fixed net started protection on 73 dormant-season nights where no bud was at risk. The net stays classic automation that no agent can block; it now reads the published stage table. |
+| 2026-12-19 | C5 (controller faults) | deadline = first crossing of the critical temperature → the next reading after the start command | implementation | A controller fault can only show once a start is commanded. |
+| 2026-12-19 | Configuration | vineyard first → apple orchard first, vineyard second | criteria | No night in 16 springs crossed the grape critical temperature, so C1 had no events to test. Pending the owner's confirmation. |
