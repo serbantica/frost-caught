@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  criteria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: npm run -s test
+      - name: Criteria and stage
+        run: npm run -s eval
+      - name: Job summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          if not os.path.exists("results/eval.json"):
+              print("No results/eval.json: the evaluation did not run."); raise SystemExit
+          r = json.load(open("results/eval.json"))
+          print(f"## Stage: {r['stage']}\n")
+          print("| Criterion | Verdict | Value |\n|---|---|---|")
+          for k, c in r["criteria"].items():
+              v = {True: "pass", False: "fail", None: "not measured"}[c["pass"]]
+              print(f"| {k} | {v}{' (simulated)' if c.get('simulated') else ''} | {c['value']} |")
+          PY
