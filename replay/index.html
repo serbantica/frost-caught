@@ -57,6 +57,7 @@
         <span class="clock" id="clock"></span>
       </div>
       <p class="note" id="nightNote"></p>
+      <p class="note" id="terrainNote"></p>
     </div>
     <div class="card">
       <ol class="events" id="events"></ol>
@@ -93,7 +94,7 @@ function colour(t, crit) {
 
 fetch("data.json").then((r) => r.json()).then((d) => {
   const inp = d.inputs;
-  $("inputs").textContent = `Public inputs: ${inp.station.name} station (WMO ${inp.station.wmo}), springs ${inp.years[0]}–${inp.years[inp.years.length - 1]}, ${inp.nights_evaluated} nights; forecast: ${inp.forecast}. Sensor positions are simulated.`;
+  $("inputs").textContent = `Public inputs: ${inp.station.name} station (WMO ${inp.station.wmo}), springs ${inp.years[0]}–${inp.years[inp.years.length - 1]}, ${inp.nights_evaluated} nights; forecast: ${inp.forecast}. Sensor positions are simulated, placed on the real relief of a Buzău foothill slope (altitude, slope and aspect read from the Copernicus DEM).`;
   $("stage").textContent = d.stage;
 
   // Criteria board.
@@ -131,23 +132,39 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   if (!sh) return;
   const svg = $("map"), NS = "http://www.w3.org/2000/svg";
   const reg = d.registry;
-  const lats = reg.map((s) => s.lat), lons = reg.map((s) => s.lon);
-  const x = (lon) => 80 + (lon - Math.min(...lons)) / (Math.max(...lons) - Math.min(...lons) || 1) * 240;
-  const y = (lat) => 36 + (Math.max(...lats) - lat) / (Math.max(...lats) - Math.min(...lats) || 1) * 210;
-  const alts = reg.map((s) => s.alt_m);
-  const bg = document.createElementNS(NS, "rect");
-  bg.setAttribute("width", 400); bg.setAttribute("height", 300); bg.setAttribute("fill", "#f3f6f1"); svg.append(bg);
+  const mk = (tag, attrs, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  // Equal-scale frame from the terrain bounds (real relief, Copernicus DEM); fallback: fit the sensors.
+  const tr = d.terrain;
+  const W = tr ? tr.west : Math.min(...reg.map((s) => s.lon)) - 0.002, E = tr ? tr.east : Math.max(...reg.map((s) => s.lon)) + 0.002;
+  const S = tr ? tr.south : Math.min(...reg.map((s) => s.lat)) - 0.001, N = tr ? tr.north : Math.max(...reg.map((s) => s.lat)) + 0.001;
+  const x = (lon) => (lon - W) / (E - W) * 400;
+  const y = (lat) => (N - lat) / (N - S) * 300;
+  if (tr) {
+    svg.append(mk("image", { href: "terrain.png", x: 0, y: 0, width: 400, height: 300, preserveAspectRatio: "none" }));
+    const pxPerM = 400 / tr.width_m;
+    const sb = mk("g", { "font-size": 9, fill: "#4a5568" });
+    sb.append(mk("rect", { x: 10, y: 284, width: 200 * pxPerM, height: 3, fill: "#4a5568" }));
+    sb.append(mk("text", { x: 10, y: 279 }, "200 m"));
+    sb.append(mk("text", { x: 388, y: 16, "text-anchor": "middle", "font-weight": 600 }, "N"));
+    sb.append(mk("path", { d: "M388 20 l-4 10 l4 -3 l4 3 z", fill: "#4a5568" }));
+    svg.append(sb);
+    $("terrainNote").textContent = `Relief: contours every ${tr.contour_m} m, bold every ${tr.index_m} m; warmer tint = higher ground. ${tr.attribution}`;
+  } else {
+    svg.append(mk("rect", { width: 400, height: 300, fill: "#f3f6f1" }));
+  }
   const dots = {}, labels = {};
   for (const s of reg) {
-    const g = document.createElementNS(NS, "g");
-    const c = document.createElementNS(NS, "circle");
-    c.setAttribute("cx", x(s.lon)); c.setAttribute("cy", y(s.lat)); c.setAttribute("r", 18);
-    c.setAttribute("stroke", "#1d2433"); c.setAttribute("stroke-width", 1);
-    const t1 = document.createElementNS(NS, "text");
-    t1.setAttribute("x", x(s.lon)); t1.setAttribute("y", y(s.lat) + 36); t1.setAttribute("text-anchor", "middle"); t1.setAttribute("font-size", 11);
-    t1.textContent = `${s.id} ${s.position}, ${s.alt_m} m`;
-    const t2 = document.createElementNS(NS, "text");
-    t2.setAttribute("x", x(s.lon)); t2.setAttribute("y", y(s.lat) + 4); t2.setAttribute("text-anchor", "middle"); t2.setAttribute("font-size", 11); t2.setAttribute("font-weight", 600);
+    const cx = x(s.lon), cy = y(s.lat), left = s.lon < (W + E) / 2 - (E - W) * 0.15;
+    const g = mk("g", {});
+    const c = mk("circle", { cx, cy, r: 13, stroke: "#1d2433", "stroke-width": 1 });
+    const t1 = mk("text", { x: left ? cx : cx + 18, y: left ? cy - 18 : cy + 4, "text-anchor": left ? "middle" : "start", "font-size": 10,
+      stroke: "#fff", "stroke-width": 3, "paint-order": "stroke", fill: "#1d2433" }, `${s.id} ${s.position}, ${s.alt_m} m`);
+    const t2 = mk("text", { x: cx, y: cy + 3.5, "text-anchor": "middle", "font-size": 9, "font-weight": 600 });
     g.append(c, t1, t2); svg.append(g);
     dots[s.id] = c; labels[s.id] = t2;
   }

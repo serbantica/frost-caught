@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: npm run -s eval
-      - run: mkdir -p _site && cp replay/index.html _site/ && cp results/eval.json _site/data.json
+      - run: mkdir -p _site && cp replay/index.html replay/terrain.png _site/ && cp results/eval.json _site/data.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
