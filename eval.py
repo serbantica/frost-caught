@@ -182,6 +182,7 @@ def evaluate(name):
     # for the LLM agent: shown, never counted toward the stage (DECISIONS 2026-12-19).
     for k in ("C1", "C2"):
         criteria[k]["simulated"] = True
+        criteria[k]["simulated_label"] = "simulated decider"
     return world, nights, criteria
 
 
