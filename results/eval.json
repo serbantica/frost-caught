@@ -52,7 +52,8 @@
     "2025-04-08",
     "2025-04-10"
    ],
-   "simulated": true
+   "simulated": true,
+   "simulated_label": "simulated decider"
   },
   "C2": {
    "pass": false,
@@ -70,7 +71,8 @@
     "2019-04-03",
     "2025-04-09"
    ],
-   "simulated": true
+   "simulated": true,
+   "simulated_label": "simulated decider"
   },
   "C3": {
    "pass": true,
