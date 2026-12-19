@@ -5,7 +5,7 @@ thread: "multi-agent-flows"
 sector: "Agriculture (orchards first, vineyards as a second configuration)"
 declared_stage: decision-model
 repo: "https://github.com/serbantica/frost-caught"
-live_url: ""
+live_url: "https://serbantica.github.io/frost-caught/"
 intent_owner: "Serban (demo); the farm manager at a real client"
 publish_check:
   passed: true
