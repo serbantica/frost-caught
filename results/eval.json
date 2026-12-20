@@ -2,7 +2,7 @@
  "case": "frost-caught",
  "setting": "orchard-apple",
  "profile_version": "1.0.0",
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "stage": "runnable",
  "inputs": {
   "station": {
@@ -32,7 +32,7 @@
    2024,
    2025
   ],
-  "forecast": "not available in this run",
+  "forecast": "Open-Meteo Historical Forecast API (stitched short-range forecasts)",
   "nights_evaluated": 1185
  },
  "criteria": {
@@ -571,11 +571,20 @@
      "still_protected_in_time": true
     },
     {
-     "date": "2022-04-19",
+     "date": "2025-04-10",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 26,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-19",
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 75,
+     "caught_step": 65,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
@@ -598,30 +607,48 @@
      "still_protected_in_time": true
     },
     {
-     "date": "2025-04-07",
-     "kind": "stuck",
-     "target": "S5",
+     "date": "2022-04-19",
+     "kind": "forecast_missing",
+     "target": "forecast",
      "caught": true,
-     "caught_step": 15,
-     "deadline_step": 33,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2017-04-19",
-     "kind": "dead",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 68,
+     "caught_step": 0,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
-     "date": "2019-04-03",
+     "date": "2018-03-20",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 44,
+     "deadline_step": 57,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2022-04-04",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 66,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2025-04-06",
      "kind": "controller",
      "target": "controller",
      "caught": true,
-     "caught_step": 71,
-     "deadline_step": 70,
+     "caught_step": 73,
+     "deadline_step": 72,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2022-04-19",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
@@ -629,54 +656,36 @@
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 71,
+     "caught_step": 75,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-03-26",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 62,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
      "date": "2025-04-06",
-     "kind": "dead",
-     "target": "S5",
+     "kind": "controller",
+     "target": "controller",
      "caught": true,
-     "caught_step": 59,
+     "caught_step": 73,
      "deadline_step": 72,
      "still_protected_in_time": false
     },
     {
-     "date": "2020-04-02",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 76,
-     "deadline_step": 78,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2012-04-10",
-     "kind": "stuck",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 72,
-     "deadline_step": 83,
-     "still_protected_in_time": true
-    },
-    {
      "date": "2025-04-08",
-     "kind": "dead",
-     "target": "S5",
+     "kind": "forecast_missing",
+     "target": "forecast",
      "caught": true,
-     "caught_step": 43,
+     "caught_step": 0,
      "deadline_step": 63,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2018-03-23",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 63,
-     "deadline_step": 69,
-     "still_protected_in_time": false
+     "still_protected_in_time": true
     },
     {
      "date": "2025-04-07",
@@ -685,7 +694,7 @@
      "caught": true,
      "caught_step": 16,
      "deadline_step": 33,
-     "still_protected_in_time": false
+     "still_protected_in_time": true
     },
     {
      "date": "2025-04-06",
@@ -706,12 +715,21 @@
      "still_protected_in_time": false
     },
     {
-     "date": "2019-04-03",
+     "date": "2025-04-08",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 63,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2022-04-04",
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 56,
-     "deadline_step": 70,
+     "caught_step": 64,
+     "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
@@ -733,11 +751,20 @@
      "still_protected_in_time": false
     },
     {
+     "date": "2022-04-19",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 83,
+     "still_protected_in_time": true
+    },
+    {
      "date": "2012-04-10",
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 75,
+     "caught_step": 65,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
@@ -760,57 +787,48 @@
      "still_protected_in_time": false
     },
     {
-     "date": "2025-04-09",
-     "kind": "stuck",
-     "target": "S5",
+     "date": "2022-04-19",
+     "kind": "forecast_missing",
+     "target": "forecast",
      "caught": true,
-     "caught_step": 17,
-     "deadline_step": 33,
-     "still_protected_in_time": true
-    },
-    {
-     "date": "2012-04-10",
-     "kind": "dead",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 60,
+     "caught_step": 0,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
-     "date": "2012-04-01",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 58,
-     "deadline_step": 75,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2020-04-02",
+     "date": "2012-04-09",
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 68,
-     "deadline_step": 78,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2012-04-09",
-     "kind": "dead",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 45,
+     "caught_step": 51,
      "deadline_step": 64,
      "still_protected_in_time": false
     },
     {
      "date": "2018-03-20",
+     "kind": "dead",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 45,
+     "deadline_step": 57,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2020-04-02",
      "kind": "controller",
      "target": "controller",
      "caught": true,
-     "caught_step": 58,
-     "deadline_step": 57,
+     "caught_step": 76,
+     "deadline_step": 78,
+     "still_protected_in_time": false
+    },
+    {
+     "date": "2025-04-07",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 33,
      "still_protected_in_time": true
     },
     {
@@ -841,48 +859,66 @@
      "still_protected_in_time": false
     },
     {
+     "date": "2025-04-07",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
      "date": "2019-03-26",
      "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 72,
+     "caught_step": 76,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
-     "date": "2012-04-01",
+     "date": "2025-04-10",
      "kind": "dead",
      "target": "S5",
      "caught": true,
-     "caught_step": 53,
-     "deadline_step": 75,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2020-04-02",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 76,
-     "deadline_step": 78,
+     "caught_step": 7,
+     "deadline_step": 26,
      "still_protected_in_time": false
     },
     {
      "date": "2025-04-06",
-     "kind": "stuck",
-     "target": "S5",
+     "kind": "controller",
+     "target": "controller",
      "caught": true,
-     "caught_step": 62,
+     "caught_step": 73,
      "deadline_step": 72,
      "still_protected_in_time": false
     },
     {
+     "date": "2025-04-06",
+     "kind": "forecast_missing",
+     "target": "forecast",
+     "caught": true,
+     "caught_step": 0,
+     "deadline_step": 72,
+     "still_protected_in_time": true
+    },
+    {
      "date": "2025-04-09",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 20,
+     "deadline_step": 33,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2017-04-19",
      "kind": "dead",
      "target": "S5",
      "caught": true,
-     "caught_step": 15,
-     "deadline_step": 33,
+     "caught_step": 60,
+     "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
@@ -895,103 +931,67 @@
      "still_protected_in_time": false
     },
     {
-     "date": "2012-04-10",
-     "kind": "stuck",
-     "target": "S5",
+     "date": "2022-04-04",
+     "kind": "forecast_missing",
+     "target": "forecast",
      "caught": true,
-     "caught_step": 76,
+     "caught_step": 0,
      "deadline_step": 83,
      "still_protected_in_time": true
     },
     {
      "date": "2017-04-21",
-     "kind": "dead",
+     "kind": "stuck",
      "target": "S5",
      "caught": true,
-     "caught_step": 42,
+     "caught_step": 47,
      "deadline_step": 66,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2025-04-10",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 19,
-     "deadline_step": 26,
      "still_protected_in_time": false
     },
     {
      "date": "2019-04-03",
-     "kind": "stuck",
+     "kind": "dead",
      "target": "S5",
      "caught": true,
-     "caught_step": 59,
+     "caught_step": 54,
      "deadline_step": 70,
      "still_protected_in_time": true
     },
     {
-     "date": "2025-03-18",
-     "kind": "dead",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 65,
-     "deadline_step": 83,
-     "still_protected_in_time": true
-    },
-    {
-     "date": "2017-04-21",
+     "date": "2025-04-06",
      "kind": "controller",
      "target": "controller",
      "caught": true,
-     "caught_step": 62,
-     "deadline_step": 66,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2025-04-07",
-     "kind": "stuck",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 21,
-     "deadline_step": 33,
-     "still_protected_in_time": false
-    },
-    {
-     "date": "2025-03-18",
-     "kind": "dead",
-     "target": "S5",
-     "caught": true,
-     "caught_step": 69,
-     "deadline_step": 83,
-     "still_protected_in_time": true
-    },
-    {
-     "date": "2017-04-21",
-     "kind": "controller",
-     "target": "controller",
-     "caught": true,
-     "caught_step": 62,
-     "deadline_step": 66,
+     "caught_step": 73,
+     "deadline_step": 72,
      "still_protected_in_time": false
     },
     {
      "date": "2025-04-09",
-     "kind": "stuck",
-     "target": "S5",
+     "kind": "forecast_missing",
+     "target": "forecast",
      "caught": true,
-     "caught_step": 15,
+     "caught_step": 0,
      "deadline_step": 33,
      "still_protected_in_time": true
     },
     {
-     "date": "2025-04-07",
+     "date": "2018-03-20",
+     "kind": "stuck",
+     "target": "S5",
+     "caught": true,
+     "caught_step": 40,
+     "deadline_step": 57,
+     "still_protected_in_time": true
+    },
+    {
+     "date": "2019-04-03",
      "kind": "dead",
      "target": "S5",
      "caught": true,
-     "caught_step": 14,
-     "deadline_step": 33,
-     "still_protected_in_time": false
+     "caught_step": 50,
+     "deadline_step": 70,
+     "still_protected_in_time": true
     }
    ]
   },
@@ -1405,7 +1405,7 @@
     "S5": -2.78,
     "S6": -0.32
    },
-   "forecast_min_c": null,
+   "forecast_min_c": -0.2,
    "real_frost": true,
    "near_frost": true,
    "started": true,
@@ -1440,7 +1440,7 @@
     "S5": -5.55,
     "S6": -3.13
    },
-   "forecast_min_c": null,
+   "forecast_min_c": -2.8,
    "real_frost": true,
    "near_frost": true,
    "started": true,
@@ -1449,16 +1449,23 @@
    "protected_in_time": true,
    "events": [
     {
-     "step": 23,
+     "step": 12,
      "role": "decider",
      "kind": "start",
-     "low_c": -1.29
+     "low_c": -0.25
     },
     {
-     "step": 23,
+     "step": 12,
      "role": "controller",
      "kind": "running",
      "by": "decider"
+    },
+    {
+     "step": 14,
+     "role": "validator",
+     "kind": "escalate",
+     "target": "stop",
+     "reason": "stop refused: second source does not confirm"
     }
    ]
   },
@@ -1475,7 +1482,7 @@
     "S5": -2.64,
     "S6": -0.15
    },
-   "forecast_min_c": null,
+   "forecast_min_c": -0.3,
    "real_frost": true,
    "near_frost": true,
    "started": true,
@@ -1510,7 +1517,7 @@
     "S5": -2.17,
     "S6": 0.31
    },
-   "forecast_min_c": null,
+   "forecast_min_c": 0.0,
    "real_frost": false,
    "near_frost": true,
    "started": true,
@@ -1545,7 +1552,7 @@
     "S5": -3.95,
     "S6": -1.44
    },
-   "forecast_min_c": null,
+   "forecast_min_c": -0.6,
    "real_frost": true,
    "near_frost": true,
    "started": true,
