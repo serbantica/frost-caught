@@ -16,6 +16,15 @@ import sys
 from frost.core import ROOT, World, load_setting, run_night
 
 
+def _terrain():
+    """Bounds and attribution of the relief map behind the sensors (scripts/terrain.py)."""
+    p = os.path.join(ROOT, "replay", "terrain.json")
+    if not os.path.exists(p):
+        return None
+    with open(p) as f:
+        return json.load(f)
+
+
 def season(world):
     out = []
     for d in world.nights():
@@ -224,6 +233,7 @@ def main():
         "criteria": criteria,
         "registry": world.s["sensors"],
         "site": world.s["site"],
+        "terrain": _terrain(),
         "nights": [night_summary(n) for n in nights if n["started"] or n["real_frost"] or n["baseline_start"] and n["near_frost"]],
         "showcase": showcase(world, criteria),
         "configuration_2": {"setting": w2.s["setting"], "description": w2.s["description"],

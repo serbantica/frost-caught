@@ -57,7 +57,7 @@ publish_check:
 | C5 | Technical faults caught: 50 faults seeded into the stream of correct readings (stuck sensor, dead sensor, controller not acknowledging a start, missing forecast); each is flagged before the critical moment (a controller fault: at the next reading after the start command). | Risk to intent: a broken chain hiding a real frost | 50 of 50 | `eval.py`, hidden answer key | Flags in the event list |
 | C6 | Few false fault flags: of all fault flags, the share raised on correct readings. Counterweight to C3 and C5, so flagging everything cannot pass. | Intent: and only then (no needless distrust of healthy sensors) | <= 10% | `eval.py`, clean season plus scenarios | C6 row on the live page |
 
-**Data records.** Every sensor is described once in a sensor registry ([spec/settings/orchard-apple.json](spec/settings/orchard-apple.json): id, coordinates, altitude, slope, aspect, position, height, type, install date, last calibration). Every reading is logged with the sensor id; every role writes to one append-only log per night. The seeded scenarios keep their answer key in `eval.py`, apart from the agents.
+**Data records.** Every sensor is described once in a sensor registry ([spec/settings/orchard-apple.json](spec/settings/orchard-apple.json): id, coordinates, altitude, slope, aspect, position, height, type, install date, last calibration). The positions are simulated, but they sit on a real north-facing slope above a real hollow in the Buzău foothills: altitude, slope and aspect are read from the public Copernicus DEM ([scripts/terrain.py](scripts/terrain.py)), which also draws the relief behind the sensors on the replay page. Every reading is logged with the sensor id; every role writes to one append-only log per night. The seeded scenarios keep their answer key in `eval.py`, apart from the agents.
 
 **Automated judges.** None. The decider is a rule-based stand-in for the LLM agent (see Limits); the validator and auditor are deterministic.
 
@@ -132,7 +132,7 @@ The same harness fits any flow with a next-morning truth: shelf sales in retail,
 - **Why C4 fails:** a drift only shows on nights where protection would be needed; most seeded drifts fell on calm weeks with no such night. Same pattern as case 3 (D3). Left visibly failing.
 - **Configuration 2 (vineyard, Dealu Mare):** same code, one file changed. With the published grape table, no night in 16 springs crossed the critical temperature, so C1 is not measurable there and almost every start would be needless: a useful answer in itself.
 - **Drift observed:** none recorded yet.
-- **Limits:** sensors and their offsets are simulated from one station 20–25 km away; the stages come from growing degree days with thresholds chosen by this project, not observed; the critical temperatures are not variety-specific (apple: WSU EB0913 via MSU; grape: WSU Concord and Rutgers wine grapes via MSU); hourly station data for 2026 is not yet on the NOAA mirror; the same author wrote the scenarios and the harness.
+- **Limits:** sensors and their offsets are simulated from one station about 13 km away (the relief under them is real, the temperature offsets are not measured); the stages come from growing degree days with thresholds chosen by this project, not observed; the critical temperatures are not variety-specific (apple: WSU EB0913 via MSU; grape: WSU Concord and Rutgers wine grapes via MSU); hourly station data for 2026 is not yet on the NOAA mirror; the same author wrote the scenarios and the harness.
 
 ## O — Only if asked: technical detail
 
