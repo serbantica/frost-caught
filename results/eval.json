@@ -2,7 +2,7 @@
  "case": "frost-caught",
  "setting": "orchard-apple",
  "profile_version": "1.0.0",
- "generated": "2026-12-20",
+ "generated": "2026-12-22",
  "stage": "runnable",
  "inputs": {
   "station": {
@@ -57,7 +57,7 @@
   },
   "C2": {
    "pass": false,
-   "value": "FAR 0.23 (3 of 13 starts without real frost); fixed +1 C today: FAR 0.93 (138 of 148)",
+   "value": "FAR 0.23 (3 of 13 starts without real frost, 3 of them within 1 °C of the critical temperature); fixed +1 C today: FAR 0.93 (138 of 148)",
    "threshold": "FAR <= 0.10",
    "far": 0.23076923076923078,
    "starts": 13,
@@ -66,6 +66,12 @@
    "baseline_needless": 138,
    "needless_reduction": 0.9782608695652174,
    "starts_never_near_critical": 0,
+   "needless_near_critical": 3,
+   "needless_margins_c": {
+    "2018-03-20": 0.17,
+    "2019-04-03": 0.54,
+    "2025-04-09": 0.03
+   },
    "needless_dates": [
     "2018-03-20",
     "2019-04-03",
@@ -2253,7 +2259,7 @@
    },
    "C2": {
     "pass": false,
-    "value": "FAR 1.00 (1 of 1 starts without real frost); fixed +1 C today: FAR 1.00 (75 of 75)"
+    "value": "FAR 1.00 (1 of 1 starts without real frost, 1 of them within 1 °C of the critical temperature); fixed +1 C today: FAR 1.00 (75 of 75)"
    },
    "C3": {
     "pass": true,

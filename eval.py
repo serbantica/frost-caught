@@ -62,15 +62,21 @@ def c2(nights, th):
     far = len(needless) / len(started) if started else None
     base = [n for n in nights if n["baseline_start"]]
     base_needless = [n for n in base if not n["real_frost"]]
-    justified = [n for n in started if not n["near_frost"]]
+    # Strict definition (intent owner, 2026-12-22): any start without real frost is needless.
+    # Near misses are reported beside the result and never change the verdict.
+    margins = {n["date"]: round(min(n["true_min_c"].values()) - n["kill10_c"], 2) for n in needless}
+    near = [n for n in needless if n["near_frost"]]
+    never_near = [n for n in started if not n["near_frost"]]
+    near_text = f", {len(near)} of them within 1 °C of the critical temperature" if near else ""
     return {"pass": None if far is None else far <= th["C2_max_far"],
-            "value": f"FAR {far:.2f} ({len(needless)} of {len(started)} starts without real frost); "
+            "value": f"FAR {far:.2f} ({len(needless)} of {len(started)} starts without real frost{near_text}); "
                      f"fixed +1 C today: FAR {len(base_needless) / len(base):.2f} ({len(base_needless)} of {len(base)})",
             "threshold": f"FAR <= {th['C2_max_far']:.2f}",
             "far": far, "starts": len(started), "needless": len(needless),
             "baseline_starts": len(base), "baseline_needless": len(base_needless),
             "needless_reduction": 1 - len(needless) / len(base_needless) if base_needless else None,
-            "starts_never_near_critical": len(justified),
+            "starts_never_near_critical": len(never_near),
+            "needless_near_critical": len(near), "needless_margins_c": margins,
             "needless_dates": [n["date"] for n in needless]}
 
 
