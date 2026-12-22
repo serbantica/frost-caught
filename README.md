@@ -103,6 +103,13 @@ flowchart TB
 - The decider may stop wind machines or heaters, only within 20 minutes of its own start and only if sensors and forecast both confirm no frost. It never stops sprinklers, which do more harm stopped mid-frost than not started (FAO, Frost protection: fundamentals, practice and economics, 2005).
 - **Auto-correct loop.** One asymmetric rule: the system may correct itself toward more protection, never toward less without a human. Corrected without a human: a late start is advanced. Escalated: a stop that fails the two-source check, a controller that does not start, and any attempt to ignore a sensor reading colder than the others on a night with frost risk.
 
+### Decision
+
+- **Chosen:** the system may correct itself toward more protection on its own, never toward less.
+- **Rejected:** automatic correction in both directions.
+- **Why:** a needless start costs fuel. A missed frost costs the crop.
+- **What would reopen it:** needless starts cost the farm more than the frost they guard against.
+
 ### Applying this to your system
 
 1. **Discovery with you:** who acts on the night, what your automation does today, what a miss and a false start cost you, and what measurement tells you the next morning what really happened.
