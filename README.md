@@ -3,6 +3,10 @@ title: "Frost, caught in the act"
 summary: "When a frost night fools sensors, thresholds and agents, the harness catches it before the orchard pays."
 thread: "multi-agent-flows"
 sector: "Agriculture (orchards first, vineyards as a second configuration)"
+solution:
+  need: "Frost protection with fewer needless starts"
+  does: "Sensors, agents that analyse and decide, a safety net no agent can block, and a map that replays the night."
+  agents: "Agents are rule-based for now; sensors are simulated from real weather data."
 declared_stage: decision-model
 repo: "https://github.com/serbantica/frost-caught"
 live_url: "https://serbantica.github.io/frost-caught/"
