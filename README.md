@@ -1,11 +1,11 @@
 ---
-title: "Frost, caught in the act"
-summary: "When a frost night fools sensors, thresholds and agents, the harness catches it before the orchard pays."
+title: "Frost tonight: does the orchard need protection?"
+summary: "On a cold spring night, an orchard has to start its frost protection in time, but not when there is no need."
 thread: "multi-agent-flows"
 sector: "Agriculture (orchards first, vineyards as a second configuration)"
 solution:
-  need: "Frost protection with fewer needless starts"
-  does: "Sensors, agents that analyse and decide, a safety net no agent can block, and a map that replays the night."
+  need: "Frost tonight: does the orchard need protection?"
+  does: "An agent decides when to start, a validation layer checks it, a safety net stays that no agent can block, and a map replays the night."
   agents: "Agents are rule-based for now; sensors are simulated from real weather data."
 declared_stage: decision-model
 repo: "https://github.com/serbantica/frost-caught"
@@ -16,9 +16,32 @@ publish_check:
   date: "2026/12/19"
 ---
 
-# Frost, caught in the act
+# Frost tonight: does the orchard need protection?
 
-> When a frost night fools sensors, thresholds and agents, the harness catches it before the orchard pays.
+> On a cold spring night, an orchard has to start its frost protection in time, but not when there is no need.
+
+## The problem
+
+One night of frost can [destroy a whole crop](https://www.fao.org/docrep/008/y7223e/y7223e07.htm). So farms use wind machines, heaters or sprinklers, which often start by themselves at a fixed temperature.
+
+That temperature stays the same all season, although the buds become more sensitive as they grow. Start too late, and the crop is lost. Start for nothing, and the farm pays for fuel and water. And one faulty sensor can decide wrong without anyone noticing.
+
+## What we propose
+
+Automatic starts already exist, and an AI agent can make them smarter. What we add is a **validation layer**: every decision is checked before it is carried out, and again the next morning, against the frost that really came.
+
+1. **An AI agent decides when to start**, from the sensors, the forecast and the stage of the buds.
+2. **A simple automatic start stays underneath**, and the agent cannot block it.
+3. **The validation layer checks the sensors and the agent**, because the agent can dismiss the one sensor that is right. It can add protection by itself. When the agent ignores a colder sensor, it calls the agronomist.
+
+Six criteria show whether this works: two measure the protection itself (C1, C2), and four measure the validation layer (C3 to C6).
+
+## Where it stands
+
+A working prototype, tested on 16 springs of real weather, with simulated sensors. The deciding agent is still a set of simple rules.
+
+- **Protection:** in this simulation, all 10 real frost nights were protected, and needless starts fell from 138 to 3. That is still above our own limit.
+- **Validation layer:** it caught all 50 planted cases of an ignored sensor and all 50 technical faults, but only 1 of 10 slow drifts.
 
 ## P — Problem: benefit and beneficiary
 
@@ -34,7 +57,7 @@ publish_check:
 **Where validation belongs**
 
 - **Where the product could look fine while working against the beneficiary:** An agent hides its own errors and weakens the system it seems to repair. Example: it marks the sensor in a low corner as "faulty" because it disagrees with the coarse public forecast, while cold air pooling there (a frost pocket) is the real frost. Repeated, the system alarms ever less and looks ever more precise. Rare, but the highest-impact failure; the harness must catch it. The promise we can prove: every miss is visible the next morning, against the measured minimum temperature.
-- **Title test:** Partly. "Caught in the act" names the catch; the summary carries the benefit ("before the orchard pays").
+- **Title test:** Yes. It asks the question the product answers for the farm each night. The earlier title, "Frost, caught in the act", named the catch and stays as the name of the replay page.
 
 **Beneficiary:** The company operating the orchard or vineyard, through its agronomist.
 
